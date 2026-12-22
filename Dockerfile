@@ -9,7 +9,6 @@ WORKDIR /app
 
 # Install only runtime dependencies first for better layer caching.
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade -r requirements.txt && pip check 
 RUN python -m pip install --no-cache-dir --upgrade --force-reinstall \
     "urllib3>=2.8.0" \
     "setuptools>=78.1.1" \
