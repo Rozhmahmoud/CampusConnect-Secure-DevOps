@@ -1,4 +1,4 @@
-# Small Python runtime; pin the major/minor line for repeatable builds.
+# Small Python runtime
 FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -7,12 +7,15 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install only runtime dependencies first for better layer caching.
+# Install application dependencies
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
 
-# Keep vulnerable transitive packages above Trivy's fixed-version thresholds.
+RUN pip install --no-cache-dir --upgrade -r requirements.txt \
+    && pip check
+
+# Force security updates for vulnerable dependencies
 RUN python -m pip install --no-cache-dir --upgrade --force-reinstall \
+    "cryptography>=50.0.0,<51" \
     "urllib3>=2.8.0,<3" \
     "setuptools>=78.1.1" \
     "msgpack>=1.2.3,<2" \
@@ -20,17 +23,19 @@ RUN python -m pip install --no-cache-dir --upgrade --force-reinstall \
     "wheel>=0.46.2,<1" \
     && python -m pip check
 
-# Copy only application files; .dockerignore excludes secrets, local DB and caches.
+# Copy application files
 COPY app.py ./
 COPY templates ./templates
 COPY static ./static
 
-# Non-root runtime and writable data directory for SQLite.
-RUN addgroup --system appgroup && adduser --system --ingroup appgroup --uid 10001 appuser \
+# Create non-root user and writable database directory
+RUN addgroup --system appgroup \
+    && adduser --system --ingroup appgroup --uid 10001 appuser \
     && mkdir -p /app/data \
     && chown -R appuser:appgroup /app
 
 USER 10001:10001
 
 EXPOSE 5000
-CMD ["sh", "-c", "python -c \"from app import init_db; init_db()\" && exec gunicorn --bind 0.0.0.0:5000 --workers 1 --access-logfile - --error-logfile - app:app"]
+
+CMD ["sh", "-c", "python -c 'from app import init_db; init_db()' && exec gunicorn --bind 0.0.0.0:5000 --workers 1 --access-logfile - --error-logfile - app:app"]
