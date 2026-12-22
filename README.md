@@ -70,3 +70,4 @@ Never leave any of these protections disabled in the final submitted code. The f
 
 ## Evidence
 See the `evidence/` folder for the three controlled OFF/ON demonstrations and `evidence/README.md` for the screenshot index.
+Project contribution: Ayan Hazhar contributed to the CampusConnect Secure DevOps project.
