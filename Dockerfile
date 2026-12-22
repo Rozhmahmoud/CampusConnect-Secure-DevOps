@@ -10,6 +10,12 @@ WORKDIR /app
 # Install only runtime dependencies first for better layer caching.
 COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade -r requirements.txt && pip check 
+RUN python -m pip install --no-cache-dir --upgrade --force-reinstall \
+    "urllib3>=2.8.0" \
+    "setuptools>=78.1.1" \
+    "msgpack>=1.2.3" \
+    && python -m pip check \
+    && python -c "import importlib.metadata as m; print('urllib3:', m.version('urllib3')); print('setuptools:', m.version('setuptools')); print('msgpack:', m.version('msgpack'))"
 
 # Copy only application files; .dockerignore excludes secrets, local DB and caches.
 COPY app.py ./
