@@ -4,4 +4,4 @@ python-dotenv>=1.0,<2
 cryptography>=42,<46
 pytest>=8,<10
 gunicorn>=22,<24
-urllib3>=2.8.0,<3 
+urllib3>=2.8.1,<3

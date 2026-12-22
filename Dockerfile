@@ -9,8 +9,7 @@ WORKDIR /app
 
 # Install only runtime dependencies first for better layer caching.
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-RUN pip install --no-cache-dir --upgrade "urllib3>=2.8.1,<3" 
+RUN pip install --no-cache-dir --upgrade -r requirements.txt && pip check 
 
 # Copy only application files; .dockerignore excludes secrets, local DB and caches.
 COPY app.py ./
