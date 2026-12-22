@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+venv
+.venv
+__pycache__
+.pytest_cache
+*.py[cod]
+database.db
+security.log
+evidence

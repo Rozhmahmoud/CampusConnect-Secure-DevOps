@@ -1,0 +1,28 @@
+services:
+  campusconnect:
+    build: .
+    image: campusconnect:local
+    container_name: campusconnect
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5000:5000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /app/data/database.db
+      SESSION_COOKIE_SECURE: "false"
+      SECURITY_LOG_PATH: /tmp/security.log 
+    volumes:
+      - campusconnect-data:/app/data
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+
+volumes:
+  campusconnect-data:

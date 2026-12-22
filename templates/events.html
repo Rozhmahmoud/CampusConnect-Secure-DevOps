@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusConnect - Upcoming Events</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="events-container">
+
+    <!-- University Logo -->
+    <img
+        src="{{ url_for('static', filename='ukh-logo.webp') }}"
+        alt="University of Kurdistan Hewlêr Logo"
+        class="ukh-logo"
+    >
+
+    <!-- Page Heading -->
+    <h1>University of Kurdistan Hewlêr</h1>
+    <h2>CampusConnect - Upcoming Events</h2>
+
+    <!-- Welcome Message -->
+    <p class="welcome">
+        Welcome, {{ session.get('user_name', 'Student') }}!
+    </p>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Events Grid -->
+    <div class="events-grid">
+
+        {% for event in events %}
+
+            <div class="event-card">
+
+                <!-- Event Images -->
+                {% if event['title'] == 'Technology Workshop' %}
+
+                    <img
+                        src="{{ url_for('static', filename='workshop.webp') }}"
+                        alt="Technology Workshop"
+                    >
+
+                {% elif event['title'] == 'Student Science Fair' %}
+
+                    <img
+                        src="{{ url_for('static', filename='science.webp') }}"
+                        alt="Student Science Fair"
+                    >
+
+                {% elif event['title'] == 'Sports Day' %}
+
+                    <img
+                        src="{{ url_for('static', filename='sports.webp') }}"
+                        alt="Sports Day"
+                    >
+
+                {% elif event['title'] == 'Graduation Ceremony' %}
+
+                    <img
+                        src="{{ url_for('static', filename='graduation.webp') }}"
+                        alt="Graduation Ceremony"
+                    >
+
+                {% endif %}
+
+                <!-- Event Information -->
+                <div class="event-content">
+
+                    <h3>{{ event['title'] }}</h3>
+
+                    <p>{{ event['description'] }}</p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ event['event_date'] }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ event['location'] }}
+                    </p>
+
+                    <p>
+                        <strong>Available capacity:</strong>
+                        {{ event['capacity'] }}
+                    </p>
+
+                    <!-- Registration Form -->
+                    <form
+                        method="POST"
+                        action="{{ url_for('book_event', event_id=event['id']) }}"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="register-button"
+                        >
+                            Register for Event
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <p>No upcoming events available.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Logout -->
+    <form method="POST" action="{{ url_for('logout') }}">
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+        <button type="submit" class="logout-button">
+            Logout
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
