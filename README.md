@@ -71,3 +71,11 @@ Never leave any of these protections disabled in the final submitted code. The f
 ## Evidence
 See the `evidence/` folder for the three controlled OFF/ON demonstrations and `evidence/README.md` for the screenshot index.
 Project contribution: Ayan Hazhar contributed to the CampusConnect Secure DevOps project.
+## CI/CD Pipeline
+
+The project uses GitHub Actions to automate the security workflow.
+
+- Run automated pytest tests.
+- Build the Docker container image.
+- Scan the image using Trivy.
+- Publish the image to GitHub Container Registry after a successful push to main.
