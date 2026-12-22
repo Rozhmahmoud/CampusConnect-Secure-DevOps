@@ -79,3 +79,13 @@ The project uses GitHub Actions to automate the security workflow.
 - Build the Docker container image.
 - Scan the image using Trivy.
 - Publish the image to GitHub Container Registry after a successful push to main.
+## Running with Docker
+
+Build and start the application:
+
+```bash
+docker compose up --build
+
+Stop the application:
+
+docker compose down 
