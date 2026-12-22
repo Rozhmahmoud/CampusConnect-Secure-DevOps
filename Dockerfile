@@ -9,12 +9,16 @@ WORKDIR /app
 
 # Install only runtime dependencies first for better layer caching.
 COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Keep vulnerable transitive packages above Trivy's fixed-version thresholds.
 RUN python -m pip install --no-cache-dir --upgrade --force-reinstall \
-    "urllib3>=2.8.0" \
+    "urllib3>=2.8.0,<3" \
     "setuptools>=78.1.1" \
-    "msgpack>=1.2.3" \
-    && python -m pip check \
-    && python -c "import importlib.metadata as m; print('urllib3:', m.version('urllib3')); print('setuptools:', m.version('setuptools')); print('msgpack:', m.version('msgpack'))"
+    "msgpack>=1.2.3,<2" \
+    "jaraco.context>=6.1.0,<7" \
+    "wheel>=0.46.2,<1" \
+    && python -m pip check
 
 # Copy only application files; .dockerignore excludes secrets, local DB and caches.
 COPY app.py ./

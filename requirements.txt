@@ -1,11 +1,12 @@
 Flask>=3.0,<4
 Flask-WTF>=1.2,<2
 python-dotenv>=1.0,<2
-cryptography>=50.0.0,<51
+cryptography>=42,<46
 pytest>=8,<10
 gunicorn>=22,<24
+# Security overrides for vulnerable transitive/runtime packages detected by Trivy.
 urllib3>=2.8.0,<3
-setuptools>=78.1.1,<81
+setuptools>=78.1.1
 msgpack>=1.2.3,<2
 jaraco.context>=6.1.0,<7
 wheel>=0.46.2,<1

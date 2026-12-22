@@ -6,14 +6,3 @@ __pycache__/
 *.pyc
 database.db
 security.log
-.env
-venv/
-.venv/
-*.db
-__pycache__/
-.pytest_cache/
-*.pyc
-security.log
-.env
-venv/
-.venv/
