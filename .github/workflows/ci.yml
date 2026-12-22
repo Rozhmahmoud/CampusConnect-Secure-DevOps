@@ -45,8 +45,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
       - name: Build image
-        run: docker build -t campusconnect:${{ github.sha }} .
-      - name: Scan image with Trivy
+        run: docker build --pull --no-cache -t campusconnect:${{ github.sha }} .      - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: campusconnect:${{ github.sha }}
