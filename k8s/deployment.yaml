@@ -5,9 +5,9 @@ metadata:
   labels:
     app: campusconnect
 spec:
-  # SQLite is a single-file database. Keep one replica to avoid multiple
-  # application Pods writing to independent/local SQLite files.
-  replicas: 1
+  # Run two application replicas as required by the project.
+# Note: SQLite local storage is not shared between replicas.
+  replicas: 2
   selector:
     matchLabels:
       app: campusconnect
