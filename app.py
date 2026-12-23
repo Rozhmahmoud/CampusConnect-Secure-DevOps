@@ -16,7 +16,7 @@ app.config.update(SECRET_KEY=os.getenv('SECRET_KEY'), DATABASE=os.getenv('DATABA
 if not app.config['SECRET_KEY']:
     raise RuntimeError('Set SECRET_KEY in your local .env file. See README.md.')
 CSRFProtect(app)
-logging.basicConfig(filename='security.log', level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
+logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
 log=logging.getLogger('campusconnect')
 _ATTEMPTS=defaultdict(list)
 RATE_LIMIT_ENABLED=os.getenv('RATE_LIMIT_ENABLED','true').lower()=='true'

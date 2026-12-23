@@ -27,7 +27,7 @@ spec:
       containers:
         - name: campusconnect
           # Replace with the GHCR image published by the workflow.
-          image: ghcr.io/YOUR_GITHUB_USERNAME/campusconnect:latest
+          image: myapp:v2 
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -37,12 +37,12 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: campusconnect-secrets
-                  key: secret-key
+                  key: SECRET_KEY
             - name: FERNET_KEY
               valueFrom:
                 secretKeyRef:
                   name: campusconnect-secrets
-                  key: fernet-key
+                  key: FERNET_KEY
             - name: DATABASE_PATH
               value: /app/data/database.db
             - name: RATE_LIMIT_ENABLED
